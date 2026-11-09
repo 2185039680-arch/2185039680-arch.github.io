@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CBD — Personal Site</title>
+
+  <!-- =============================================================
+       配置区：所有需要你之后修改的东西都集中在这里，方便统一调整
+       ============================================================= -->
+  <style>
+    :root {
+      /* ---------- 品牌色 / 主题 ---------- */
+      --bg: #f6f4ef;            /* 主页淡色背景（米白，可改） */
+      --bg-soft: #ffffff;
+      --ink: #1c1c1e;           /* 主文字色 */
+      --ink-soft: #6b6b70;      /* 次级文字色 */
+      --accent: #ff6b4a;        /* 强调色（珊瑚橙，可改） */
+      --accent-2: #6c5ce7;      /* 辅助强调色（紫，可改） */
+
+      /* ---------- 过渡页背景照片 ---------- */
+      /* 之后把你的照片放到 assets/ 下，改这里的文件名即可。
+         例如： --intro-bg: url('assets/我的背景.jpg');
+         留空（none）时会自动使用默认的柔和渐变背景。 */
+      --intro-bg: none;
+
+      /* ---------- 头像 ---------- */
+      /* 灰原哀大头像，放到 assets/ 下，改这里的文件名即可 */
+      --avatar: url('assets/avatar.jpg');
+    }
+  </style>
+
+  <link rel="stylesheet" href="style.css?v=2" />
+</head>
+<body>
+
+  <!-- ======================= 过渡页（Intro / Loading） ======================= -->
+  <section class="intro" id="intro">
+    <div class="intro-bg"></div>
+    <div class="intro-center">
+      <!-- 巨大的灰原哀头像 -->
+      <div class="intro-avatar" id="introAvatar"></div>
+      <!-- CBD 三个字母 -->
+      <div class="intro-title" id="introTitle">
+        <span>C</span><span>B</span><span>D</span>
+      </div>
+      <div class="intro-hint">点击进入</div>
+    </div>
+  </section>
+
+  <!-- ======================= 主页（Main） ======================= -->
+  <main class="main" id="main">
+    <!-- 顶部 Mac Dock 导航栏 -->
+    <nav class="dock" id="dock">
+      <div class="dock-inner">
+        <!-- Dock 项由 JS 生成，便于维护 -->
+      </div>
+    </nav>
+
+    <!-- 座右铭：主页正中间最上方，每次刷新随机显示一句（数学·3Blue1Brown 风格） -->
+    <div class="motto" id="motto">
+      <span class="motto-text" id="mottoText">计算的目的不在于数字本身，而在于洞察其背后的意义。</span>
+      <button class="motto-refresh" id="mottoRefresh" title="换一句">↻</button>
+    </div>
+
+    <!-- 内容区：每个 dock 项对应一个 page -->
+    <div class="pages">
+
+      <!-- Welcome 页 -->
+      <section class="page page--welcome is-active" data-page="welcome">
+        <div class="welcome-grid">
+          <!-- 左侧：大头像 -->
+          <div class="welcome-avatar">
+            <div class="welcome-avatar-img" id="welcomeAvatar"></div>
+            <!-- 头像下方四个自绘图标 -->
+            <div class="hobby-row">
+              <div class="hobby" title="摄影">
+                <!-- 相机 -->
+                <svg viewBox="0 0 64 64" width="44" height="44" aria-hidden="true">
+                  <rect x="10" y="18" width="44" height="34" rx="6" fill="none" stroke="currentColor" stroke-width="3.5"/>
+                  <path d="M24 18l4-6h8l4 6" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"/>
+                  <circle cx="32" cy="35" r="11" fill="none" stroke="currentColor" stroke-width="3.5"/>
+                  <circle cx="32" cy="35" r="4.5" fill="currentColor"/>
+                  <path d="M48 24h4" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <div class="hobby" title="公路车">
+                <!-- 公路自行车 -->
+                <svg viewBox="0 0 64 64" width="44" height="44" aria-hidden="true">
+                  <circle cx="18" cy="44" r="11" fill="none" stroke="currentColor" stroke-width="3.5"/>
+                  <circle cx="46" cy="44" r="11" fill="none" stroke="currentColor" stroke-width="3.5"/>
+                  <circle cx="18" cy="44" r="2.2" fill="currentColor"/>
+                  <circle cx="46" cy="44" r="2.2" fill="currentColor"/>
+                  <path d="M18 44 L28 44 L24 30 L32 18 L38 30 L34 44 L46 44" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+                  <path d="M24 30 L38 30" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/>
+                  <path d="M34 44 L38 30" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/>
+                  <path d="M40 22 L48 18" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/>
+                  <path d="M44 18 L50 16" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <div class="hobby" title="机甲大师">
+                <!-- 机器人（机甲大师风格） -->
+                <svg viewBox="0 0 64 64" width="44" height="44" aria-hidden="true">
+                  <rect x="18" y="18" width="28" height="28" rx="6" fill="none" stroke="currentColor" stroke-width="3.5"/>
+                  <rect x="26" y="26" width="5" height="5" rx="1.5" fill="currentColor"/>
+                  <rect x="33" y="26" width="5" height="5" rx="1.5" fill="currentColor"/>
+                  <path d="M28 38h8" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+                  <path d="M22 18 V12 M42 18 V12" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/>
+                  <circle cx="22" cy="11" r="2.5" fill="currentColor"/>
+                  <circle cx="42" cy="11" r="2.5" fill="currentColor"/>
+                  <path d="M26 46h12" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/>
+                  <path d="M32 46v4" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <div class="hobby" title="iPad + Apple Pencil">
+                <!-- iPad + 触控笔 -->
+                <svg viewBox="0 0 64 64" width="44" height="44" aria-hidden="true">
+                  <rect x="16" y="10" width="32" height="44" rx="5" fill="none" stroke="currentColor" stroke-width="3.5"/>
+                  <circle cx="32" cy="14.5" r="1.5" fill="currentColor"/>
+                  <path d="M44 40 L56 28" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+                  <path d="M50 22 l6 6" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <!-- 右侧：大字 + 介绍 -->
+          <div class="welcome-text">
+            <h1 class="big-hello">Hello,<br />I am <span class="hl">CBD</span></h1>
+            <p class="tagline">让我们拥抱光</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Steam 页 -->
+      <section class="page page--generic" data-page="steam">
+        <h2 class="page-title">Steam</h2>
+        <p class="page-desc">你的游戏相关展示。建议：放你的 Steam 主页链接、常玩的游戏、游戏成就或截图。</p>
+        <div class="placeholder-card">内容待补充</div>
+      </section>
+
+      <!-- Interest 页 -->
+      <section class="page page--generic" data-page="interest">
+        <h2 class="page-title">Interest</h2>
+        <p class="page-desc">你的兴趣爱好合集。建议：摄影、公路车骑行、机甲大师、数码创作等，配图文卡片。</p>
+        <div class="placeholder-card">内容待补充</div>
+      </section>
+
+      <!-- Github 页 -->
+      <section class="page page--generic" data-page="github">
+        <h2 class="page-title">Github</h2>
+        <p class="page-desc">你的开源项目与代码。建议：放 Github 主页链接、置顶仓库、技术栈标签。</p>
+        <div class="placeholder-card">内容待补充</div>
+      </section>
+
+      <!-- Wechat 页 -->
+      <section class="page page--generic" data-page="wechat">
+        <h2 class="page-title">Wechat</h2>
+        <p class="page-desc">微信联系方式。建议：放微信号或二维码图片，方便访客加你。</p>
+        <div class="placeholder-card">内容待补充</div>
+      </section>
+
+      <!-- Email 页 -->
+      <section class="page page--generic" data-page="email">
+        <h2 class="page-title">Email</h2>
+        <p class="page-desc">邮箱联系方式。建议：放你的邮箱地址，做成可一键复制或直接 mailto 链接。</p>
+        <div class="placeholder-card">内容待补充</div>
+      </section>
+
+    </div>
+  </main>
+
+  <script src="script.js?v=2"></script>
+</body>
+</html>

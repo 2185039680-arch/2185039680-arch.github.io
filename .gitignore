@@ -1,0 +1,14 @@
+# 系统文件
+.DS_Store
+Thumbs.db
+
+# 本地预览服务器（部署到 GitHub Pages 时不需要）
+server.py
+
+# 调试用的录屏抽帧（体积大，不入库）
+frames/
+frames2/
+
+# Python 缓存
+__pycache__/
+*.pyc

@@ -1,0 +1,538 @@
+/* ==========================================================================
+   CBD Personal Site — 样式
+   说明：所有颜色、背景、头像都通过 index.html 里的 :root 变量控制，
+   你改文件时优先改 index.html 顶部那几行即可。
+   ========================================================================== */
+
+/* ==========================================================================
+   字体注册（@font-face）
+   把字体文件放到 assets/fonts/ 下，在这里注册即可全局使用。
+   ========================================================================== */
+@font-face {
+  font-family: "HuiWen ZhengKai";
+  src: url("assets/fonts/汇文正楷.woff2") format("woff2");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+/* 「汇文明朝体」—— 用于正文 / 标题等位置的宋体（明朝体） */
+@font-face {
+  font-family: "HuiWen MingChao";
+  src: url("assets/fonts/汇文明朝体.woff2") format("woff2");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body {
+  height: 100%;
+  font-family: "HuiWen MingChao", "Source Han Serif SC", "Noto Serif SC",
+    "Songti SC", "STSong", "SimSun", serif;
+  color: var(--ink);
+  /* 主页背景：米白底 + 柔和彩色光斑。
+     这些光斑是让「毛玻璃」有内容可模糊/提色的关键。
+     之后换成真实照片时，把这一整段 background 换成照片 url 即可。 */
+  background:
+    radial-gradient(circle at 12% 18%, rgba(108, 92, 231, 0.16), transparent 42%),
+    radial-gradient(circle at 88% 82%, rgba(255, 107, 74, 0.15), transparent 42%),
+    radial-gradient(circle at 78% 12%, rgba(46, 204, 113, 0.12), transparent 38%),
+    radial-gradient(circle at 22% 88%, rgba(243, 156, 18, 0.12), transparent 38%),
+    var(--bg);
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+}
+
+/* ==========================================================================
+   过渡页（Intro）
+   ========================================================================== */
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+/* 过渡页背景照片
+   说明：如果你之后想好了背景照片，把图放到 assets/ 并改 index.html 里的
+   --intro-bg 即可。下面先给了一套柔和的默认渐变 + 光斑，没照片也好看。 */
+.intro-bg {
+  position: absolute;
+  inset: -40px; /* 稍微放大，为缩放动画留余量 */
+  background:
+    radial-gradient(circle at 20% 20%, rgba(108, 92, 231, 0.35), transparent 45%),
+    radial-gradient(circle at 80% 75%, rgba(255, 107, 74, 0.30), transparent 45%),
+    linear-gradient(135deg, #2b2b3a 0%, #3a3a4f 45%, #23232f 100%);
+  filter: saturate(0.95) brightness(0.9);
+  transform: scale(1.05);
+  animation: intro-bg-zoom 12s ease-in-out infinite alternate;
+  transition: opacity 0.7s ease;
+}
+
+/* 如果设置了真实背景照片，上面的渐变会被这张图覆盖 */
+.intro-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--intro-bg) center / cover no-repeat;
+  opacity: 0; /* 默认隐藏，放好照片后这里会自动生效 */
+}
+@keyframes intro-bg-zoom {
+  from { transform: scale(1.05); }
+  to   { transform: scale(1.12); }
+}
+
+.intro-center {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+  z-index: 2;
+  transition: opacity 0.5s ease;
+}
+
+/* 巨大头像 */
+.intro-avatar {
+  width: min(46vmin, 340px);
+  height: min(46vmin, 340px);
+  border-radius: 50%;
+  background: var(--avatar) center / cover no-repeat;
+  border: 4px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+}
+
+/* CBD 字母 */
+.intro-title {
+  display: flex;
+  gap: 0.25em;
+  font-size: clamp(64px, 14vmin, 150px);
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  color: #fff;
+  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.4);
+  user-select: none;
+}
+.intro-title span {
+  display: inline-block;
+  animation: letter-float 3s ease-in-out infinite;
+}
+.intro-title span:nth-child(1) { animation-delay: 0s; }
+.intro-title span:nth-child(2) { animation-delay: 0.15s; }
+.intro-title span:nth-child(3) { animation-delay: 0.3s; }
+@keyframes letter-float {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-10px); }
+}
+
+.intro-hint {
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 15px;
+  letter-spacing: 0.3em;
+  animation: hint-blink 2.4s ease-in-out infinite;
+  transition: opacity 0.4s ease;
+}
+@keyframes hint-blink {
+  0%, 100% { opacity: 0.35; }
+  50%      { opacity: 1; }
+}
+
+/* 过渡页退出状态（点击后触发）
+   点击后：深色背景快速淡出，露出主页；头像/标题由 JS 做 FLIP 形变。 */
+.intro.is-leaving {
+  cursor: default;
+  pointer-events: none;
+}
+.intro.is-leaving .intro-bg {
+  opacity: 0;
+}
+.intro.is-leaving .intro-hint {
+  opacity: 0;
+}
+
+/* 主页头像在 FLIP 动画期间由 JS 设为 fixed 并逐帧定位，这里不设 transition */
+#welcomeAvatar.flipping {
+  will-change: transform, width, height, border, box-shadow;
+}
+
+/* 过渡页的 CBD 标题：点击后直接淡出（不做复杂形变，避免与主页文字重叠） */
+.intro-title.is-leaving {
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+/* ==========================================================================
+   主页（Main）
+   ========================================================================== */
+.main {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 1; /* 高于过渡页(.intro 初始 100，点击后 JS 降到 0)，确保露出 */
+  transition: opacity 0.6s ease;
+}
+.main.is-active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* ==========================================================================
+   Mac Dock 导航栏
+   ========================================================================== */
+.dock {
+  position: fixed;
+  bottom: 26px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 50;
+  /* 悬浮时整个 Dock 轻微放大 */
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+.dock:hover {
+  transform: translateX(-50%) scale(1.04);
+}
+.dock-inner {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  padding: 14px 18px;
+  /* Apple 玻璃：与座右铭统一的高通透毛玻璃 */
+  background: rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(30px) saturate(1.9);
+  -webkit-backdrop-filter: blur(30px) saturate(1.9);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 26px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.10),
+    0 12px 40px rgba(0, 0, 0, 0.09);
+  transition: background 0.35s ease, box-shadow 0.35s ease;
+}
+.dock:hover .dock-inner {
+  background: rgba(255, 255, 255, 0.22);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.5),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.12),
+    0 20px 50px rgba(0, 0, 0, 0.13);
+}
+
+.dock-item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  border: none;
+  background: none;
+  color: var(--ink-soft);
+  font-family: inherit;
+  transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.dock-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-soft);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--ink);
+  transition: all 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.dock-item:hover .dock-icon {
+  transform: scale(1.28) translateY(-10px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.16);
+}
+.dock-item:hover {
+  transform: translateY(-6px);
+}
+.dock-item .dock-label {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.dock-item:hover .dock-label {
+  opacity: 1;
+}
+
+/* 当前激活的 dock 项 */
+.dock-item.is-active .dock-icon {
+  background: var(--ink);
+  color: var(--bg);
+}
+.dock-item.is-active .dock-label {
+  opacity: 1;
+  color: var(--ink);
+}
+
+/* dock 项的小圆点指示器 */
+.dock-item::after {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--ink);
+  opacity: 0;
+  transition: opacity 0.2s;
+  margin-top: 2px;
+}
+.dock-item.is-active::after {
+  opacity: 1;
+}
+
+/* ==========================================================================
+   座右铭（主页正中间最上方，每次刷新随机换一句）
+   ========================================================================== */
+.motto {
+  position: absolute;
+  top: 44px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  max-width: min(860px, 88vw);
+  padding: 13px 24px;
+  border-radius: 999px;
+  /* Apple 玻璃：低不透明 + 高模糊 + 提亮背景色 */
+  background: rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(30px) saturate(1.9);
+  -webkit-backdrop-filter: blur(30px) saturate(1.9);
+  /* 内侧一道高光描边，模拟玻璃边缘反光 */
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.10),
+    0 12px 40px rgba(0, 0, 0, 0.08);
+  /* 悬浮时轻微放大，模拟 Apple 玻璃被「顶起来」的质感 */
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.35s ease,
+              background 0.35s ease;
+  will-change: transform;
+}
+.motto:hover {
+  transform: translateX(-50%) scale(1.05);
+  background: rgba(255, 255, 255, 0.22);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.5),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.12),
+    0 20px 50px rgba(0, 0, 0, 0.13);
+}
+.motto-text {
+  font-size: clamp(15px, 1.7vw, 18px);
+  font-weight: 500;
+  line-height: 1.6;
+  color: var(--ink);
+  text-align: center;
+  letter-spacing: 0.02em;
+  /* 汇文正楷（楷体），带衬线回退 */
+  font-family: "HuiWen ZhengKai", "HuiWenZhengKai", "汇文正楷", "Kaiti SC", "STKaiti", "KaiTi", serif;
+}
+.motto-refresh {
+  flex-shrink: 0;
+  width: 30px;
+  height: 30px;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ink-soft);
+  font-size: 18px;
+  cursor: pointer;
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), color 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+.motto-refresh:hover {
+  color: var(--accent);
+  transform: rotate(180deg);
+}
+
+/* 座右铭切换动画 */
+.motto-text.swap {
+  animation: motto-swap 0.45s ease;
+}
+@keyframes motto-swap {
+  0% { opacity: 0; transform: translateY(8px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+/* ==========================================================================
+   页面内容区
+   ========================================================================== */
+.pages {
+  position: absolute;
+  inset: 0;
+}
+
+.page {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 40px 120px;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(24px) scale(0.98);
+  transition: opacity 0.5s ease, transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.page.is-active {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0) scale(1);
+}
+
+/* -------- Welcome 页 -------- */
+.welcome-grid {
+  display: grid;
+  grid-template-columns: minmax(320px, 1fr) 1.2fr;
+  gap: clamp(40px, 7vw, 110px);
+  align-items: center;
+  max-width: 1200px;
+  width: 100%;
+}
+
+.welcome-avatar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 32px;
+}
+.welcome-avatar-img {
+  width: min(40vmin, 320px);
+  height: min(40vmin, 320px);
+  border-radius: 50%;
+  background: var(--avatar) center / cover no-repeat;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.14);
+}
+
+/* 四个兴趣图标 */
+.hobby-row {
+  display: flex;
+  gap: 20px;
+}
+.hobby {
+  width: 64px;
+  height: 64px;
+  border-radius: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-soft);
+  color: var(--ink);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+  cursor: pointer;
+  transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1),
+              box-shadow 0.28s, color 0.28s, background 0.28s;
+}
+.hobby:hover {
+  transform: translateY(-6px) scale(1.06);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.14);
+  color: #fff;
+}
+.hobby:nth-child(1):hover { background: var(--accent); }
+.hobby:nth-child(2):hover { background: var(--accent-2); }
+.hobby:nth-child(3):hover { background: #2ecc71; }
+.hobby:nth-child(4):hover { background: #f39c12; }
+
+/* 右侧文字 */
+.welcome-text .big-hello {
+  font-size: clamp(44px, 7vw, 88px);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  margin-bottom: 24px;
+}
+.big-hello .hl {
+  background: linear-gradient(120deg, var(--accent), var(--accent-2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.tagline {
+  font-size: clamp(20px, 2.8vw, 28px);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  /* 渐变文字，呼应「光」的感觉 */
+  background: linear-gradient(120deg, var(--accent), var(--accent-2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 16px;
+}
+.intro-text {
+  font-size: clamp(15px, 1.6vw, 18px);
+  line-height: 1.8;
+  color: var(--ink-soft);
+  max-width: 560px;
+}
+
+/* -------- 通用子页 -------- */
+.page--generic {
+  flex-direction: column;
+  text-align: center;
+  gap: 20px;
+}
+.page-title {
+  font-size: clamp(40px, 6vw, 72px);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.page-desc {
+  font-size: 17px;
+  color: var(--ink-soft);
+  max-width: 560px;
+  line-height: 1.8;
+}
+.placeholder-card {
+  margin-top: 12px;
+  padding: 22px 34px;
+  border-radius: 16px;
+  border: 2px dashed rgba(0, 0, 0, 0.15);
+  color: var(--ink-soft);
+  font-size: 15px;
+}
+
+/* ==========================================================================
+   响应式
+   ========================================================================== */
+@media (max-width: 600px) {
+  .welcome-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    text-align: center;
+  }
+  .welcome-text .intro-text {
+    margin: 0 auto;
+  }
+  .dock-inner {
+    gap: 8px;
+    padding: 10px 12px;
+  }
+  .dock-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    font-size: 18px;
+  }
+}
