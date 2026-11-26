@@ -1,4 +1,51 @@
 {
-  "configured": false,
-  "note": "还没有同步过。填好 STEAM_API_KEY / STEAM_ID 后跑一次 tools/steam_sync.py，或手动触发 GitHub Actions 里的 Steam Sync。"
+  "configured": true,
+  "updated": "2026-11-26T07:46:29+00:00",
+  "player": {
+    "steamid": "76561199811875701",
+    "name": "chen2185039680",
+    "avatar": "https://avatars.steamstatic.com/9d2a43b20d3f7971f2cee97d927c75789dc2bcef_medium.jpg",
+    "state": 1,
+    "game": "",
+    "profileUrl": "https://steamcommunity.com/profiles/76561199811875701/"
+  },
+  "stats": {
+    "games": 11,
+    "totalHours": 54.1,
+    "twoWeekHours": 8.5
+  },
+  "recent": [
+    {
+      "appid": 2358720,
+      "name": "Black Myth: Wukong",
+      "hours": 8.5,
+      "icon": "https://media.steampowered.com/steamcommunity/public/images/apps/2358720/764ad8ff458f7020d63a3f7f0abf6ad8882c05df.jpg"
+    }
+  ],
+  "top": [
+    {
+      "appid": 2358720,
+      "name": "Black Myth: Wukong",
+      "hours": 46.7,
+      "icon": "https://media.steampowered.com/steamcommunity/public/images/apps/2358720/764ad8ff458f7020d63a3f7f0abf6ad8882c05df.jpg"
+    },
+    {
+      "appid": 744190,
+      "name": "Rusty Lake Paradise",
+      "hours": 5.3,
+      "icon": "https://media.steampowered.com/steamcommunity/public/images/apps/744190/36da615f72a4cf76cd309a4ef9ae3b171ccd24ef.jpg"
+    },
+    {
+      "appid": 1057090,
+      "name": "Ori and the Will of the Wisps",
+      "hours": 2.0,
+      "icon": "https://media.steampowered.com/steamcommunity/public/images/apps/1057090/ea50b151bb1e2c39e7bdd3ff4f8cc5e8738d6983.jpg"
+    },
+    {
+      "appid": 435120,
+      "name": "Rusty Lake Hotel",
+      "hours": 0.0,
+      "icon": "https://media.steampowered.com/steamcommunity/public/images/apps/435120/0ed54f72d51f8090bb2ab0f6467bd85ca25ddefc.jpg"
+    }
+  ]
 }
