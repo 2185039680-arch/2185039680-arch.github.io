@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>CBD — Personal Site</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
 
   <!-- =============================================================
        配置区：所有需要你之后修改的东西都集中在这里，方便统一调整
@@ -30,7 +31,9 @@
     }
   </style>
 
-  <link rel="stylesheet" href="style.css?v=2" />
+  <link rel="stylesheet" href="style.css?v=3" />
+  <link rel="stylesheet" href="blog/blog.css?v=1" />
+  <link rel="stylesheet" href="steam/steam.css?v=1" />
 </head>
 <body>
 
@@ -133,10 +136,8 @@
       </section>
 
       <!-- Steam 页 -->
-      <section class="page page--generic" data-page="steam">
-        <h2 class="page-title">Steam</h2>
-        <p class="page-desc">你的游戏相关展示。建议：放你的 Steam 主页链接、常玩的游戏、游戏成就或截图。</p>
-        <div class="placeholder-card">内容待补充</div>
+      <section class="page page--steam" data-page="steam">
+        <div class="steam-shell" id="steamShell"></div>
       </section>
 
       <!-- Interest 页 -->
@@ -153,11 +154,38 @@
         <div class="placeholder-card">内容待补充</div>
       </section>
 
-      <!-- Wechat 页 -->
-      <section class="page page--generic" data-page="wechat">
-        <h2 class="page-title">Wechat</h2>
-        <p class="page-desc">微信联系方式。建议：放微信号或二维码图片，方便访客加你。</p>
-        <div class="placeholder-card">内容待补充</div>
+      <!-- Blog 页 -->
+      <section class="page page--blog" data-page="blog">
+        <div class="blog-shell">
+          <!-- 左：按时间排的折线目录 -->
+          <aside class="blog-index">
+            <div class="blog-index-head">
+              <h2 class="blog-title">Blog</h2>
+              <span class="blog-count" id="blogCount">暂无文章</span>
+            </div>
+            <p class="blog-index-sub">沿折线往下走 · 越往下越早</p>
+            <div class="tl-scroll">
+              <div class="timeline" id="timeline"></div>
+            </div>
+            <div class="blog-index-foot">
+              <button class="blog-admin-btn" id="blogAdminBtn" hidden>✎ 写文章</button>
+            </div>
+          </aside>
+
+          <!-- 右：文章 + 评论区 -->
+          <section class="blog-reader" id="blogReader">
+            <article class="blog-article" id="blogArticle">
+              <div class="blog-placeholder">
+                <h2>这里放文章</h2>
+                <p>点左边折线上的节点开始阅读。<br />第一篇文章会自己长出来。</p>
+              </div>
+            </article>
+            <div class="blog-comments" id="blogComments" hidden>
+              <h3 class="comments-title">评论</h3>
+              <div class="comments-body" id="commentsBody"></div>
+            </div>
+          </section>
+        </div>
       </section>
 
       <!-- Email 页 -->
@@ -170,6 +198,14 @@
     </div>
   </main>
 
-  <script src="script.js?v=2"></script>
+  <script src="script.js?v=3"></script>
+
+  <!-- Blog：配置 → Markdown → GitHub 通道 → 写作台 → 页面逻辑 -->
+  <script src="blog/config.js?v=1"></script>
+  <script src="blog/md.js?v=1"></script>
+  <script src="blog/api.js?v=1"></script>
+  <script src="blog/editor.js?v=1"></script>
+  <script src="blog/blog.js?v=1"></script>
+  <script src="steam/steam.js?v=1"></script>
 </body>
 </html>

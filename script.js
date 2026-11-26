@@ -2,18 +2,64 @@
    CBD Personal Site — 交互脚本
    ========================================================================== */
 
+/* ---------- Dock 图标 ----------
+   六个图标统一成同一套手绘线条：同一个 64 的坐标系、同样 4.5 的笔宽、
+   圆头圆角、颜色走 currentColor（激活时随墨色反白）。
+   想换某个图标，只改这里对应的一行 SVG 就行。 */
+const SVG = (inner) => `<svg viewBox="0 0 64 64" aria-hidden="true" fill="none"
+       stroke="currentColor" stroke-width="4.5"
+       stroke-linecap="round" stroke-linejoin="round">${inner}</svg>`;
+
+const DOCK_ICONS = {
+  /* 首页：小屋 */
+  welcome: SVG(`
+    <path d="M12.5 30 L32 13 L51.5 30" />
+    <path d="M18.5 26.5 V51 H45.5 V26.5" />
+    <path d="M27 51 V37.5 H37 V51" />`),
+
+  /* Steam：手柄 */
+  steam: SVG(`
+    <rect x="9" y="20" width="46" height="25" rx="12.5" />
+    <path d="M17 32.5 H25 M21 28.5 V36.5" />
+    <circle cx="43" cy="29.5" r="3" fill="currentColor" stroke="none" />
+    <circle cx="49" cy="36.5" r="3" fill="currentColor" stroke="none" />`),
+
+  /* Interest：四角星 */
+  interest: SVG(`
+    <path d="M32 10.5 C34.4 23.6 40.4 29.6 53.5 32 C40.4 34.4 34.4 40.4 32 53.5
+             C29.6 40.4 23.6 34.4 10.5 32 C23.6 29.6 29.6 23.6 32 10.5 Z" />`),
+
+  /* Github：分支节点 */
+  github: SVG(`
+    <circle cx="20" cy="18.5" r="5.5" />
+    <circle cx="20" cy="45.5" r="5.5" />
+    <circle cx="45" cy="27" r="5.5" />
+    <path d="M20 24 V40" />
+    <path d="M45 32.5 C45 39.5 41 44 33.5 44 H20" />`),
+
+  /* Blog：摊开的书 */
+  blog: SVG(`
+    <path d="M32 18.5 C27 13.5 18 13 12 16.5 V47.5 C18 44 27 44.5 32 49.5" />
+    <path d="M32 18.5 C37 13.5 46 13 52 16.5 V47.5 C46 44 37 44.5 32 49.5" />
+    <path d="M32 18.5 V49.5" />`),
+
+  /* Email：信封 */
+  email: SVG(`
+    <rect x="10" y="19" width="44" height="26" rx="4" />
+    <path d="M11 21.5 L32 36 L53 21.5" />`),
+};
+
 /* ---------- Dock 配置 ----------
    想增删导航项，改这里即可。
    key 对应 index.html 里 section 的 data-page 属性。
-   label 是鼠标悬停时显示的文字。
-   icon  是图标文字（可用 emoji 或字母），后续可换成图片。 */
+   label 是鼠标悬停时显示的文字。 */
 const DOCK_ITEMS = [
-  { key: "welcome",  label: "Welcome",  icon: "W" },
-  { key: "steam",    label: "Steam",    icon: "🎮" },
-  { key: "interest", label: "Interest", icon: "✨" },
-  { key: "github",   label: "Github",   icon: "🐙" },
-  { key: "wechat",   label: "Wechat",   icon: "💬" },
-  { key: "email",    label: "Email",    icon: "✉️" },
+  { key: "welcome",  label: "Welcome",  icon: DOCK_ICONS.welcome },
+  { key: "steam",    label: "Steam",    icon: DOCK_ICONS.steam },
+  { key: "interest", label: "Interest", icon: DOCK_ICONS.interest },
+  { key: "github",   label: "Github",   icon: DOCK_ICONS.github },
+  { key: "blog",     label: "Blog",     icon: DOCK_ICONS.blog },
+  { key: "email",    label: "Email",    icon: DOCK_ICONS.email },
 ];
 
 /* ---------- 站点域名（之后买到域名改这里） ---------- */
@@ -90,6 +136,10 @@ function switchPage(key) {
   document.querySelectorAll(".dock-item").forEach((b) => {
     b.classList.toggle("is-active", b.dataset.key === key);
   });
+  // Blog 页首次进入时才去读文章清单
+  if (key === "blog" && window.CBDBlog) window.CBDBlog.activate();
+  // Steam 页首次进入时才去读 steam/data.json
+  if (key === "steam" && window.CBDSteam) window.CBDSteam.activate();
 }
 
 /* ==========================================================================
@@ -265,6 +315,25 @@ window.addEventListener("keydown", (e) => {
    初始高亮 Welcome
    ========================================================================== */
 document.querySelector('.dock-item[data-key="welcome"]').classList.add("is-active");
+
+/* ==========================================================================
+   深链接：网址加 ?view=steam / ?view=blog 可直接进到那一页
+   （分享某一页给朋友时很有用，也方便截图核对）
+   ========================================================================== */
+const VIEW_KEYS = DOCK_ITEMS.map((i) => i.key);
+window.addEventListener("load", () => {
+  let view = "";
+  try {
+    view = new URLSearchParams(location.search).get("view") || "";
+  } catch (e) {}
+  if (view && VIEW_KEYS.includes(view)) {
+    /* 深链接直接落到页面，不播过渡动画 */
+    const introEl = document.getElementById("intro");
+    if (introEl) introEl.style.display = "none";
+    main.classList.add("is-active");
+    switchPage(view);
+  }
+});
 
 /* ==========================================================================
    座右铭：随机显示 + 手动换一句

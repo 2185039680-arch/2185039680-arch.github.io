@@ -1,0 +1,4 @@
+{
+  "configured": false,
+  "note": "还没有同步过。填好 STEAM_API_KEY / STEAM_ID 后跑一次 tools/steam_sync.py，或手动触发 GitHub Actions 里的 Steam Sync。"
+}

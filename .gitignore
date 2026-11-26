@@ -12,3 +12,6 @@ frames2/
 # Python 缓存
 __pycache__/
 *.pyc
+
+# 只给自己看的交接笔记，别推到公开仓库
+项目交接.md

@@ -367,6 +367,11 @@ html, body {
   transform: rotate(180deg);
 }
 
+/* 窄手机屏上这句座右铭会折成三四行、压住页面标题，干脆收起 */
+@media (max-width: 560px) {
+  .motto { display: none; }
+}
+
 /* 座右铭切换动画 */
 .motto-text.swap {
   animation: motto-swap 0.45s ease;
