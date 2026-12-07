@@ -1,6 +1,6 @@
 {
   "configured": true,
-  "updated": "2026-11-30T02:15:01+00:00",
+  "updated": "2026-12-07T09:19:55+00:00",
   "player": {
     "steamid": "76561199811875701",
     "name": "chen2185039680",
@@ -10,15 +10,15 @@
     "profileUrl": "https://steamcommunity.com/profiles/76561199811875701/"
   },
   "stats": {
-    "games": 11,
-    "totalHours": 59.3,
-    "twoWeekHours": 13.5
+    "games": 13,
+    "totalHours": 65.7,
+    "twoWeekHours": 16.3
   },
   "recent": [
     {
       "appid": 2358720,
       "name": "Black Myth: Wukong",
-      "hours": 8.8,
+      "hours": 11.4,
       "icon": "https://media.steampowered.com/steamcommunity/public/images/apps/2358720/764ad8ff458f7020d63a3f7f0abf6ad8882c05df.jpg"
     },
     {
@@ -26,13 +26,19 @@
       "name": "RoboSouls Demo",
       "hours": 4.8,
       "icon": "https://media.steampowered.com/steamcommunity/public/images/apps/3714620/e36226e657ca965cb89e0716ff177d8720532e2c.jpg"
+    },
+    {
+      "appid": 1057090,
+      "name": "Ori and the Will of the Wisps",
+      "hours": 0.1,
+      "icon": "https://media.steampowered.com/steamcommunity/public/images/apps/1057090/ea50b151bb1e2c39e7bdd3ff4f8cc5e8738d6983.jpg"
     }
   ],
   "top": [
     {
       "appid": 2358720,
       "name": "Black Myth: Wukong",
-      "hours": 51.9,
+      "hours": 58.2,
       "icon": "https://media.steampowered.com/steamcommunity/public/images/apps/2358720/764ad8ff458f7020d63a3f7f0abf6ad8882c05df.jpg"
     },
     {
@@ -44,7 +50,7 @@
     {
       "appid": 1057090,
       "name": "Ori and the Will of the Wisps",
-      "hours": 2.0,
+      "hours": 2.2,
       "icon": "https://media.steampowered.com/steamcommunity/public/images/apps/1057090/ea50b151bb1e2c39e7bdd3ff4f8cc5e8738d6983.jpg"
     },
     {
