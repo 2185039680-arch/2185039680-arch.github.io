@@ -1,6 +1,6 @@
 {
   "configured": true,
-  "updated": "2026-12-14T15:10:47+00:00",
+  "updated": "2026-12-21T06:45:04+00:00",
   "player": {
     "steamid": "76561199811875701",
     "name": "chen2185039680",
@@ -10,29 +10,23 @@
     "profileUrl": "https://steamcommunity.com/profiles/76561199811875701/"
   },
   "stats": {
-    "games": 13,
-    "totalHours": 69.1,
-    "twoWeekHours": 9.8
+    "games": 18,
+    "totalHours": 71.3,
+    "twoWeekHours": 5.6
   },
   "recent": [
     {
       "appid": 2358720,
       "name": "Black Myth: Wukong",
-      "hours": 9.6,
+      "hours": 5.6,
       "icon": "https://media.steampowered.com/steamcommunity/public/images/apps/2358720/764ad8ff458f7020d63a3f7f0abf6ad8882c05df.jpg"
-    },
-    {
-      "appid": 1057090,
-      "name": "Ori and the Will of the Wisps",
-      "hours": 0.1,
-      "icon": "https://media.steampowered.com/steamcommunity/public/images/apps/1057090/ea50b151bb1e2c39e7bdd3ff4f8cc5e8738d6983.jpg"
     }
   ],
   "top": [
     {
       "appid": 2358720,
       "name": "Black Myth: Wukong",
-      "hours": 61.5,
+      "hours": 63.8,
       "icon": "https://media.steampowered.com/steamcommunity/public/images/apps/2358720/764ad8ff458f7020d63a3f7f0abf6ad8882c05df.jpg"
     },
     {
